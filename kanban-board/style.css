@@ -1,0 +1,299 @@
+:root{
+--bg1:#1e293b;
+--bg2:#312e81;
+--accent:#6366f1;
+
+--glass:rgba(255,255,255,.08);
+--border:rgba(255,255,255,.18);
+--text:white;
+}
+
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:linear-gradient(135deg,var(--bg1),var(--bg2));
+color:var(--text);
+}
+
+/* DARK MODE */
+body.dark{
+--bg1:#0f172a;
+--bg2:#1e1b4b;
+}
+
+/* GLASS */
+.glass{
+background:var(--glass);
+backdrop-filter:blur(18px);
+border:1px solid var(--border);
+border-radius:18px;
+}
+
+.welcome{
+height:70vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+opacity:.85;
+}
+
+.welcome h1{
+font-size:38px;
+margin-bottom:10px;
+letter-spacing:1px;
+}
+
+.welcome p{
+opacity:.7;
+}
+
+/* SIDEBAR */
+.sidebar{
+position:fixed;
+width:260px;
+top:0;
+bottom:0;
+padding:25px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+/* MAIN */
+.main{
+margin-left:280px;
+padding:30px;
+}
+
+/* TOPBAR */
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+margin-bottom:25px;
+}
+
+/* BOARD */
+.board{
+display:flex;
+gap:22px;
+align-items:flex-start;
+transition:.3s;
+}
+
+/* COLUMN */
+.column{
+position:relative;
+width:320px;
+padding:18px;
+min-height:420px;
+display:flex;
+flex-direction:column;
+
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(16px);
+border-radius:18px;
+border:1px solid rgba(255,255,255,.15);
+
+transition:.25s;
+}
+
+.column:hover{
+transform:translateY(-6px);
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+/* TASK */
+.task{
+background:rgba(255,255,255,.12);
+padding:14px;
+border-radius:14px;
+margin-top:12px;
+cursor:grab;
+transition:.25s;
+}
+
+.task:hover{
+transform:translateY(-4px) scale(1.02);
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+/* LABEL */
+.label{
+display:inline-block;
+font-size:11px;
+padding:3px 8px;
+border-radius:999px;
+background:rgba(255,255,255,.25);
+margin-top:6px;
+}
+
+/* BUTTONS */
+button{
+padding:8px 12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.primary{
+background:var(--accent);
+color:white;
+}
+
+.secondary{
+background:rgba(255,255,255,.2);
+color:white;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.6);
+align-items:center;
+justify-content:center;
+}
+
+.modal-box{
+width:420px;
+padding:25px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+/* DRAWER */
+.drawer{
+position:fixed;
+right:-420px;
+top:0;
+bottom:0;
+width:420px;
+transition:.35s;
+}
+
+.drawer.open{
+right:0;
+}
+
+.drawer-content{
+height:100%;
+padding:25px;
+}
+
+/* INPUT */
+input,textarea,select{
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+.board-item{
+padding:10px;
+border-radius:10px;
+background:rgba(255,255,255,.08);
+cursor:pointer;
+transition:.25s;
+margin-bottom:8px;
+}
+
+.board-item:hover{
+background:rgba(255,255,255,.18);
+transform:translateX(4px);
+}
+
+
+.board-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+border-radius:10px;
+background:rgba(255,255,255,.08);
+margin-bottom:8px;
+transition:.25s;
+}
+
+.board-item:hover{
+background:rgba(255,255,255,.18);
+}
+
+.board-actions{
+display:flex;
+gap:6px;
+}
+
+.board{
+display:flex;
+gap:20px;
+align-items:flex-start;
+flex-wrap:wrap;
+}
+
+@keyframes boardFade{
+from{
+opacity:0;
+transform:translateY(12px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.column{
+animation:columnSlide .35s ease;
+}
+
+@keyframes columnSlide{
+from{
+opacity:0;
+transform:translateX(30px);
+}
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+.column-title{
+background:rgba(255,255,255,.15);
+padding:8px 12px;
+border-radius:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}
+
+.task-preview{
+opacity:.75;
+font-size:12px;
+margin-top:6px;
+}
+
+.active-board{
+background: rgba(255,255,255,.18);
+border:1px solid rgba(255,255,255,.25);
+}
+
+.sidebar.collapsed{
+width:70px;
+padding:15px;
+}
+
+.sidebar.collapsed h2,
+.sidebar.collapsed h4,
+.sidebar.collapsed .board-item span{
+display:none;
+}
+
+.main.full{
+margin-left:90px;
+}
+

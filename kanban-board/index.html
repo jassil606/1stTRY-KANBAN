@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kanban SaaS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<button onclick="toggleSidebar()">☰</button>
+
+<aside class="sidebar glass">
+
+<h2>Kanban</h2>
+
+<button class="primary" onclick="createBoard()">+ Board</button>
+<button class="secondary" onclick="resetWorkspace()">Reset</button>
+
+<h4>Boards</h4>
+<div id="boardList"></div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<header class="topbar glass">
+
+<h2 id="boardTitle">Board</h2>
+
+<div class="actions">
+
+<select onchange="setTheme(this.value)">
+<option value="indigo">Indigo</option>
+<option value="blue">Blue</option>
+<option value="green">Green</option>
+<option value="sunset">Sunset</option>
+</select>
+
+<button onclick="addColumn()">+ Column</button>
+<button onclick="toggleTheme()">🌙</button>
+<button onclick="exportCSV()">Export CSV</button>
+
+</div>
+</header>
+
+<section id="welcome" class="welcome">
+<h1>WELCOME TO KANBAN SaaS</h1>
+<p>Create or select a board to start managing tasks.</p>
+</section>
+
+<section id="board" class="board"></section>
+
+</main>
+
+<!-- TASK MODAL -->
+<div id="modal" class="modal">
+<div class="modal-box glass">
+
+<h2>Task</h2>
+
+<input id="taskTitle" placeholder="Title">
+<textarea id="taskDesc" placeholder="Description"></textarea>
+
+<select id="taskPriority">
+<option value="low">Low</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select>
+
+
+<input type="date" id="taskDate">
+
+<div class="modal-actions">
+<button onclick="saveTask()">Save</button>
+<button onclick="closeModal()">Cancel</button>
+</div>
+
+</div>
+</div>
+
+<!-- SIDE DRAWER -->
+<div id="drawer" class="drawer">
+<div class="drawer-content glass">
+
+<h2 id="drawerTitle"></h2>
+<p id="drawerDesc"></p>
+<div id="drawerMeta"></div>
+
+<button onclick="closeDrawer()">Close</button>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
